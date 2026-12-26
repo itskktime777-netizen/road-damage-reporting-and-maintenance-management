@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Road Care – Road Damage Reporting and Maintenance Management System</title>
+  <meta name="description" content="Smart Road Care is a modern digital platform empowering citizens to report road damage with photos and GPS coordinates while helping municipal authorities track, assign, and manage road repairs efficiently." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Global Header -->
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <button class="brand" id="brandHomeBtn" type="button" aria-label="Smart Road Care Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L4 5.2V11.3C4 16.4 7.4 20.9 12 22C16.6 20.9 20 16.4 20 11.3V5.2L12 2Z" stroke="#93C5FD" stroke-width="1.7" fill="rgba(255,255,255,0.12)" />
+            <path d="M9.2 17.5L10.7 8.5H13.3L14.8 17.5" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M12 10.5V12.2M12 14.1V16" stroke="#DBEAFE" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="12" cy="6.6" r="1.35" fill="#60A5FA"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Smart Road Care</span>
+          <span class="brand-sub">Digital Road Maintenance Portal</span>
+        </span>
+      </button>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <button class="nav-btn active" data-view="home" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg>
+          <span class="nav-label">Home</span>
+        </button>
+        <button class="nav-btn" data-view="report" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 4h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+          <span class="nav-label">Report Damage</span>
+        </button>
+        <button class="nav-btn" data-view="track" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v3l2 1"/></svg>
+          <span class="nav-label">Track</span>
+        </button>
+        <button class="nav-btn" data-view="map" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l-6 3V6l6-3 6 3 6-3v15l-6 3-6-3z"/><path d="M9 3v15M15 6v15"/></svg>
+          <span class="nav-label">Damage Map</span>
+        </button>
+        <button class="nav-btn" data-view="admin" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          <span class="nav-label">Admin</span>
+        </button>
+        <button class="nav-btn" data-view="maintenance" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          <span class="nav-label">Maintenance</span>
+        </button>
+        <button class="nav-btn" data-view="contact" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span class="nav-label">Contact</span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <span class="db-badge" id="storageBadge" title="Active storage backend">
+          <span class="dot"></span>
+          <span id="storageBadgeText">IndexedDB Ready</span>
+        </span>
+        <div id="authHeaderSlot"></div>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation">
+      <button class="nav-btn active" data-view="home" type="button">Home</button>
+      <button class="nav-btn" data-view="report" type="button">Report Road Damage</button>
+      <button class="nav-btn" data-view="track" type="button">Track Complaint</button>
+      <button class="nav-btn" data-view="map" type="button">Road Damage Map</button>
+      <button class="nav-btn" data-view="admin" type="button">Admin Dashboard</button>
+      <button class="nav-btn" data-view="maintenance" type="button">Maintenance Management</button>
+      <button class="nav-btn" data-view="contact" type="button">Contact &amp; Feedback</button>
+    </div>
+  </header>
+
+  <main class="main-content" id="mainContent">
+    <!-- ==================== 1. HOME PAGE ==================== -->
+    <section class="view active" id="view-home" aria-label="Home">
+      <div class="hero">
+        <img class="hero-bg" src="assets/repaired_road.jpg" alt="" aria-hidden="true" />
+        <div class="hero-content">
+          <div>
+            <div class="hero-eyebrow">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L4 5v6c0 5.5 3.8 10.7 8 12 4.2-1.3 8-6.5 8-12V5l-8-3z"/></svg>
+              Municipal Public Works &amp; Smart Infrastructure
+            </div>
+            <h1>Smart Road Care</h1>
+            <p class="hero-subtitle">Road Damage Reporting and Maintenance Management System</p>
+            <p class="hero-desc">
+              Welcome to our citizen-first digital road safety portal. Report potholes, road cracks, broken tarmac, or waterlogging with photo evidence and GPS coordinates in under a minute—and track every repair transparently from submission to completion.
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-primary btn-lg" type="button" data-goto="report">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4m0 4h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+                Report Road Damage
+              </button>
+              <button class="btn btn-hero-ghost btn-lg" type="button" data-goto="track">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                Track Complaint
+              </button>
+              <button class="btn btn-hero-ghost btn-lg" type="button" data-goto="map">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                View Live Map
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-panel">
+            <h3>Quick Complaint Lookup</h3>
+            <p>Enter your complaint reference ID to inspect live repair status.</p>
+            <form class="hero-track-row" id="heroTrackForm">
+              <input id="heroTrackInput" type="text" placeholder="e.g. SRC-2026-1001" aria-label="Complaint ID" />
+              <button class="btn btn-primary" type="submit">Track</button>
+            </form>
+            <div class="hero-quick-ids">
+              <span>Try:</span>
+              <button type="button" class="quick-chip-dark" data-track-id="SRC-2026-1001">SRC-2026-1001</button>
+              <button type="button" class="quick-chip-dark" data-track-id="SRC-2026-1005">SRC-2026-1005</button>
+              <button type="button" class="quick-chip-dark" data-track-id="SRC-2026-1002">SRC-2026-1002</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live KPI Cards -->
+      <div class="kpi-grid" id="homeKpiGrid"></div>
+
+      <!-- How It Works -->
+      <div class="section-heading">
+        <h2>How Smart Road Care Works</h2>
+        <span class="text-sm text-muted">Transparent 4-stage civic maintenance workflow</span>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <h3>Report with Photo &amp; GPS</h3>
+          <p>Citizens capture the damaged road photo, tag exact coordinates, and select damage type.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <h3>Authority Verification</h3>
+          <p>Municipal engineers review photo evidence, assess hazard severity, and approve priority.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <h3>Crew Dispatch &amp; Repair</h3>
+          <p>Complaints are assigned to specialized road maintenance teams with tracked progress.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">04</div>
+          <h3>Completion &amp; Verification</h3>
+          <p>Repaired roads are logged with completion dates and updated green on the live city map.</p>
+        </div>
+      </div>
+
+      <!-- Recent Activity Feed -->
+      <div class="section-heading">
+        <h2>Recent Road Reports &amp; Repairs</h2>
+        <div class="flex gap-2">
+          <button class="btn btn-secondary btn-sm" type="button" data-goto="map">Open Damage Map</button>
+          <button class="btn btn-primary btn-sm" type="button" data-goto="admin">Admin Dashboard</button>
+        </div>
+      </div>
+      <div class="reports-grid" id="homeRecentGrid"></div>
+    </section>
+
+    <!-- ==================== 2. REPORT ROAD DAMAGE ==================== -->
+    <section class="view" id="view-report" aria-label="Report Road Damage">
+      <div class="page-header">
+        <div>
+          <h1>Report Road Damage</h1>
+          <p>Submit a road hazard report with photo proof and GPS coordinates. A unique tracking ID is generated immediately.</p>
+        </div>
+        <button class="btn btn-secondary" type="button" data-goto="track">Track Existing Complaint</button>
+      </div>
+
+      <div class="form-layout">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>Citizen Complaint Form</h3>
+              <p>Fields marked with <span class="req">*</span> are required for dispatch.</p>
+            </div>
+            <span class="badge badge-assigned">Instant Tracking ID</span>
+          </div>
+          <div class="card-body">
+            <form id="reportForm" novalidate>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="repName">User Name <span class="req">*</span></label>
+                  <input class="input" id="repName" type="text" placeholder="Enter your full name" required />
+                  <span class="field-error" id="err-repName">Please enter your full name.</span>
+                </div>
+                <div class="field">
+                  <label for="repMobile">Mobile Number <span class="req">*</span></label>
+                  <input class="input" id="repMobile" type="tel" maxlength="10" placeholder="10-digit mobile number" required />
+                  <span class="field-error" id="err-repMobile">Enter a valid 10-digit mobile number.</span>
+                </div>
+
+                <div class="field full">
+                  <label for="repLocation">Road Location / Landmark <span class="req">*</span></label>
+                  <input class="input" id="repLocation" type="text" placeholder="e.g. MG Road near Trinity Metro Station Pillar 42" required />
+                  <span class="field-error" id="err-repLocation">Please specify the road location or landmark.</span>
+                </div>
+
+                <div class="field">
+                  <label for="repCity">City <span class="req">*</span></label>
+                  <select class="select" id="repCity" required>
+                    <option value="Bengaluru">Bengaluru</option>
+                    <option value="Mumbai">Mumbai</option>
+                    <option value="New Delhi">New Delhi</option>
+                    <option value="Hyderabad">Hyderabad</option>
+                    <option value="Chennai">Chennai</option>
+                    <option value="Pune">Pune</option>
+                    <option value="Kolkata">Kolkata</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="repArea">Area / Ward <span class="req">*</span></label>
+                  <input class="input" id="repArea" type="text" placeholder="e.g. Indiranagar, Ward 80" required />
+                  <span class="field-error" id="err-repArea">Please enter the area or neighborhood.</span>
+                </div>
+
+                <div class="field full">
+                  <label>Damage Type <span class="req">*</span></label>
+                  <div class="damage-type-grid" id="damageTypePicker" role="radiogroup" aria-label="Select damage type">
+                    <button type="button" class="damage-option selected" data-type="Pothole" role="radio" aria-checked="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="14" rx="8" ry="4"/><path d="M7 13c1.5 1.5 3.5 2 5 2s3.5-.5 5-2"/><path d="M4 10h16"/></svg>
+                      <span>Pothole</span>
+                    </button>
+                    <button type="button" class="damage-option" data-type="Road Crack" role="radio" aria-checked="false">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l-2 6 4 3-3 5 2 4"/><path d="M6 12l4-1M14 12l4 2"/></svg>
+                      <span>Road Crack</span>
+                    </button>
+                    <button type="button" class="damage-option" data-type="Broken Road" role="radio" aria-checked="false">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17l5-2 3 2 4-3 6 1"/><path d="M3 20h18M7 9l2 2m5-4l-1 3m5-1l-2 2"/></svg>
+                      <span>Broken Road</span>
+                    </button>
+                    <button type="button" class="damage-option" data-type="Waterlogging" role="radio" aria-checked="false">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 14c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M3 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M12 4s3 3.2 3 5a3 3 0 0 1-6 0c0-1.8 3-5 3-5z"/></svg>
+                      <span>Waterlogging</span>
+                    </button>
+                    <button type="button" class="damage-option" data-type="Other" role="radio" aria-checked="false">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 0 1 5 .5c0 1.5-2.5 2-2.5 3.5"/><path d="M12 17h.01"/></svg>
+                      <span>Other</span>
+                    </button>
+                  </div>
+                  <input type="hidden" id="repType" value="Pothole" />
+                </div>
+
+                <div class="field">
+                  <label for="repSeverity">Estimated Hazard Severity</label>
+                  <select class="select" id="repSeverity">
+                    <option value="Medium">Medium – Slows traffic</option>
+                    <option value="High" selected>High – Vehicle damage / risk</option>
+                    <option value="Critical">Critical – Immediate safety hazard</option>
+                    <option value="Low">Low – Minor surface wear</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="repEmail">Email ID (optional)</label>
+                  <input class="input" id="repEmail" type="email" placeholder="Updates sent to this email" />
+                </div>
+
+                <div class="field full">
+                  <label>Upload Road Damage Photograph <span class="req">*</span></label>
+                  <div class="dropzone" id="photoDropzone" role="button" tabindex="0" aria-label="Upload road damage photo">
+                    <div class="dropzone-icon">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                    </div>
+                    <div class="font-semibold">Click to upload or drag &amp; drop a photo</div>
+                    <div class="field-hint">JPG, PNG or WebP (max 5 MB). Automatically compressed for fast upload.</div>
+                    <input type="file" id="repPhotoInput" accept="image/*" hidden />
+                  </div>
+                  <div class="upload-preview" id="photoPreviewWrap" style="display:none;">
+                    <img id="photoPreviewImg" src="" alt="Uploaded road damage preview" />
+                    <div class="upload-preview-bar">
+                      <span id="photoPreviewName">photo.jpg</span>
+                      <button type="button" class="btn btn-danger btn-sm" id="removePhotoBtn">Remove</button>
+                    </div>
+                  </div>
+                  <span class="field-error" id="err-repPhoto">Please attach a road damage photograph.</span>
+                </div>
+
+                <div class="field full">
+                  <label for="repDesc">Damage Description <span class="req">*</span></label>
+                  <textarea class="textarea" id="repDesc" maxlength="600" placeholder="Describe the depth/size, traffic impact, and exact spot (e.g. left lane, near bus stop)..." required></textarea>
+                  <div class="flex justify-between">
+                    <span class="field-error" id="err-repDesc">Please provide at least 15 characters describing the damage.</span>
+                    <span class="field-hint" id="descCharCount">0 / 600</span>
+                  </div>
+                </div>
+
+                <div class="field full">
+                  <label>GPS Location (Latitude &amp; Longitude) <span class="req">*</span></label>
+                  <div class="gps-row">
+                    <div>
+                      <input class="input tabular" id="repLat" type="number" step="0.0001" placeholder="Latitude (e.g. 12.9716)" value="12.9716" required />
+                    </div>
+                    <div>
+                      <input class="input tabular" id="repLng" type="number" step="0.0001" placeholder="Longitude (e.g. 77.5946)" value="77.5946" required />
+                    </div>
+                    <button class="btn btn-secondary" type="button" id="useGpsBtn">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/><circle cx="12" cy="12" r="7"/></svg>
+                      Use My GPS
+                    </button>
+                  </div>
+                  <span class="field-hint" id="gpsStatusMsg">Click the interactive mini-map on the right or press "Use My GPS" to pin the exact road coordinate.</span>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-3 mt-4">
+                <button class="btn btn-primary btn-lg" type="submit" id="submitComplaintBtn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                  Submit Complaint
+                </button>
+                <button class="btn btn-secondary btn-lg" type="reset" id="resetReportFormBtn">Reset Form</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Right column: Mini GPS Pin Picker + Tips -->
+        <div style="display:grid; gap:16px;">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Pin Exact Spot on Map</h3>
+                <p>Click anywhere on the grid to update GPS coordinates.</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="map-viewport mini" id="miniPickerViewport"></div>
+              <div class="flex justify-between text-xs text-muted mt-2 tabular">
+                <span id="miniPickerCoords">Selected: 12.9716° N, 77.5946° E</span>
+                <span>Bengaluru Reference Grid</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><h3>Reporting Guidelines</h3></div>
+            <div class="card-body" style="display:grid; gap:10px; font-size:13px; color:var(--text-secondary);">
+              <div class="flex gap-2">
+                <span style="color:var(--blue-700); font-weight:800;">1.</span>
+                <span>Take photos from a safe distance on the footpath—never stand in active traffic.</span>
+              </div>
+              <div class="flex gap-2">
+                <span style="color:var(--blue-700); font-weight:800;">2.</span>
+                <span>Include a nearby landmark (pillar, signal, or shop) in the frame for faster crew dispatch.</span>
+              </div>
+              <div class="flex gap-2">
+                <span style="color:var(--blue-700); font-weight:800;">3.</span>
+                <span>Save the generated <strong>Complaint ID</strong> to monitor review, team assignment, and completion.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. TRACK COMPLAINT ==================== -->
+    <section class="view" id="view-track" aria-label="Track Complaint">
+      <div class="page-header">
+        <div>
+          <h1>Track Complaint Status</h1>
+          <p>Enter your unique complaint ID to view live repair status, photo evidence, assigned crew, and audit timeline.</p>
+        </div>
+      </div>
+
+      <div class="track-search-card">
+        <div class="font-semibold" style="font-size:14px;">Search by Complaint ID</div>
+        <form class="track-search-bar" id="trackSearchForm">
+          <input id="trackIdInput" type="text" placeholder="Enter Complaint ID (e.g. SRC-2026-1001)" aria-label="Track Complaint ID" />
+          <button class="btn btn-primary btn-lg" type="submit">Track Status</button>
+        </form>
+        <div class="hero-quick-ids mt-3" id="trackQuickChips"></div>
+      </div>
+
+      <div id="trackResultContainer"></div>
+    </section>
+
+    <!-- ==================== 4. ROAD DAMAGE MAP ==================== -->
+    <section class="view" id="view-map" aria-label="Road Damage Map">
+      <div class="page-header">
+        <div>
+          <h1>Interactive Road Damage Map</h1>
+          <p>Explore reported road damage locations across the city with color-coded status markers. Click any marker to inspect details.</p>
+        </div>
+        <button class="btn btn-primary" type="button" data-goto="report">Report New Location</button>
+      </div>
+
+      <div class="map-layout">
+        <div class="card" style="overflow:hidden;">
+          <div class="map-toolbar">
+            <div class="filter-pills" id="mapStatusFilters">
+              <button class="pill-btn active" data-map-status="all" type="button">All</button>
+              <button class="pill-btn" data-map-status="pending" type="button"><span class="legend-dot" style="background:#dc2626"></span>Pending</button>
+              <button class="pill-btn" data-map-status="active" type="button"><span class="legend-dot" style="background:#1d4ed8"></span>In Progress</button>
+              <button class="pill-btn" data-map-status="completed" type="button"><span class="legend-dot" style="background:#059669"></span>Completed</button>
+            </div>
+            <div class="flex items-center gap-2">
+              <select class="select" id="mapTypeFilter" style="width:auto; padding:5px 10px; font-size:12px;">
+                <option value="all">All Damage Types</option>
+                <option value="Pothole">Pothole</option>
+                <option value="Road Crack">Road Crack</option>
+                <option value="Broken Road">Broken Road</option>
+                <option value="Waterlogging">Waterlogging</option>
+                <option value="Other">Other</option>
+              </select>
+              <span class="badge badge-type tabular" id="mapCountBadge">0 pins</span>
+            </div>
+          </div>
+          <div class="map-viewport" id="mainMapViewport">
+            <div class="map-controls">
+              <button class="icon-btn" id="mapZoomIn" type="button" title="Zoom in" aria-label="Zoom in">+</button>
+              <button class="icon-btn" id="mapZoomOut" type="button" title="Zoom out" aria-label="Zoom out">&minus;</button>
+              <button class="icon-btn" id="mapZoomReset" type="button" title="Reset view" aria-label="Reset map view">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+              </button>
+            </div>
+            <div class="map-legend">
+              <span class="legend-item"><span class="legend-dot" style="background:#dc2626"></span>Submitted / Under Review</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#1d4ed8"></span>Assigned / In Progress</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#059669"></span>Completed Repair</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="overflow:hidden;">
+          <div class="card-header">
+            <h3>Selected Location</h3>
+            <span class="text-xs text-muted">Drag map to pan</span>
+          </div>
+          <div id="mapSelectedPanel"></div>
+          <div class="card-header" style="border-top:1px solid var(--border); padding:10px 14px;">
+            <span class="text-xs font-semibold" style="color:var(--blue-900); text-transform:uppercase; letter-spacing:0.04em;">Mapped Complaints</span>
+          </div>
+          <div class="map-list" id="mapSideList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. ADMIN DASHBOARD ==================== -->
+    <section class="view" id="view-admin" aria-label="Admin Dashboard">
+      <div class="page-header">
+        <div>
+          <h1>Administrator Dashboard</h1>
+          <p>Review citizen reports, inspect photos, analyze road damage statistics, assign maintenance crews, and manage complaint lifecycles.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button class="btn btn-secondary" type="button" id="exportCsvBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Export CSV
+          </button>
+          <button class="btn btn-primary" type="button" data-goto="maintenance">Maintenance Board</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="adminKpiGrid"></div>
+
+      <!-- Charts -->
+      <div class="charts-grid">
+        <div class="card">
+          <div class="card-header">
+            <div><h3>Complaints by Damage Type</h3><p>Live distribution across categories</p></div>
+          </div>
+          <div class="card-body chart-box" id="chartDamageTypes"></div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div><h3>Status Breakdown</h3><p>Current workflow stage counts</p></div>
+          </div>
+          <div class="card-body chart-box" id="chartStatusDonut"></div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div><h3>Monthly Reports vs. Repairs</h3><p>6-month operational trend</p></div>
+          </div>
+          <div class="card-body chart-box" id="chartMonthlyTrend"></div>
+        </div>
+      </div>
+
+      <!-- Complaints Management Table -->
+      <div class="card" style="overflow:hidden;">
+        <div class="table-toolbar">
+          <div class="font-semibold" style="font-size:15px; color:var(--blue-900);">
+            All Complaints <span class="badge badge-type tabular" id="adminTableCount">0</span>
+          </div>
+          <div class="table-filters">
+            <input class="input" id="adminSearchInput" type="search" placeholder="Search ID, road, area, reporter..." style="width:230px; padding:6px 10px; font-size:12.5px;" />
+            <select class="select" id="adminStatusFilter" style="width:auto; padding:6px 10px; font-size:12.5px;">
+              <option value="all">All Statuses</option>
+              <option value="Submitted">Submitted</option>
+              <option value="Under Review">Under Review</option>
+              <option value="Assigned to Maintenance Team">Assigned to Maintenance Team</option>
+              <option value="Repair in Progress">Repair in Progress</option>
+              <option value="Completed">Completed</option>
+            </select>
+            <select class="select" id="adminTypeFilter" style="width:auto; padding:6px 10px; font-size:12.5px;">
+              <option value="all">All Types</option>
+              <option value="Pothole">Pothole</option>
+              <option value="Road Crack">Road Crack</option>
+              <option value="Broken Road">Broken Road</option>
+              <option value="Waterlogging">Waterlogging</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Photo</th>
+                <th>Complaint ID</th>
+                <th>Location &amp; GPS</th>
+                <th>Damage Type</th>
+                <th>Reporter</th>
+                <th>Assigned Team</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. MAINTENANCE MANAGEMENT ==================== -->
+    <section class="view" id="view-maintenance" aria-label="Maintenance Management">
+      <div class="page-header">
+        <div>
+          <h1>Maintenance Management</h1>
+          <p>Monitor municipal repair crews, update field progress percentages, add technician notes, and record repair completion dates.</p>
+        </div>
+        <button class="btn btn-secondary" type="button" data-goto="admin">Back to Admin Dashboard</button>
+      </div>
+
+      <div class="teams-grid" id="maintenanceTeamsGrid"></div>
+
+      <div class="section-heading" style="margin-top:8px;">
+        <h2>Assigned Maintenance Tasks</h2>
+        <div class="flex flex-wrap gap-2">
+          <select class="select" id="maintTeamFilter" style="width:auto; padding:6px 10px; font-size:12.5px;">
+            <option value="all">All Maintenance Teams</option>
+          </select>
+          <select class="select" id="maintStatusFilter" style="width:auto; padding:6px 10px; font-size:12.5px;">
+            <option value="all">All Task Statuses</option>
+            <option value="active">Open &amp; Active Tasks</option>
+            <option value="Completed">Completed Tasks</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="tasks-grid" id="maintenanceTasksGrid"></div>
+    </section>
+
+    <!-- ==================== 7. CONTACT PAGE ==================== -->
+    <section class="view" id="view-contact" aria-label="Contact and Feedback">
+      <div class="page-header">
+        <div>
+          <h1>Contact Department &amp; Feedback</h1>
+          <p>Reach the Smart Road Care Public Works Division for urgent hazards, escalations, or portal suggestions.</p>
+        </div>
+      </div>
+
+      <div class="contact-layout">
+        <div class="card">
+          <div class="card-header"><h3>Department Contact Information</h3></div>
+          <div class="card-body">
+            <div class="contact-info-list">
+              <div class="contact-info-item">
+                <span class="kpi-icon blue">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </span>
+                <div>
+                  <div class="font-semibold" style="color:var(--blue-900);">Municipal Headquarters</div>
+                  <div class="text-sm text-muted">Public Works &amp; Smart Roads Division, Civic Centre Annexe, Hudson Circle, Bengaluru – 560002</div>
+                </div>
+              </div>
+              <div class="contact-info-item">
+                <span class="kpi-icon green">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </span>
+                <div>
+                  <div class="font-semibold" style="color:var(--blue-900);">24&times;7 Toll-Free Road Helpline</div>
+                  <div class="text-sm text-muted tabular">1800-425-7722 &nbsp;|&nbsp; Emergency Desk: +91 80 2297 5500</div>
+                </div>
+              </div>
+              <div class="contact-info-item">
+                <span class="kpi-icon sky">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                </span>
+                <div>
+                  <div class="font-semibold" style="color:var(--blue-900);">Official Email</div>
+                  <div class="text-sm text-muted">care@smartroadcare.gov.in<br />maintenance@smartroadcare.gov.in</div>
+                </div>
+              </div>
+              <div class="contact-info-item">
+                <span class="kpi-icon amber">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+                </span>
+                <div>
+                  <div class="font-semibold" style="color:var(--blue-900);">Office &amp; Field Hours</div>
+                  <div class="text-sm text-muted">Mon – Sat: 9:30 AM – 6:00 PM IST<br />Rapid Response Pothole Squads: 24/7 Operations</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:grid; gap:16px;">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Citizen Feedback Form</h3>
+                <p>Share suggestions, rate repair quality, or send a message to the department.</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <form id="feedbackForm" novalidate>
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="fbName">Your Name <span class="req">*</span></label>
+                    <input class="input" id="fbName" type="text" placeholder="Full name" required />
+                    <span class="field-error" id="err-fbName">Please enter your name.</span>
+                  </div>
+                  <div class="field">
+                    <label for="fbEmail">Email Address <span class="req">*</span></label>
+                    <input class="input" id="fbEmail" type="email" placeholder="you@example.com" required />
+                    <span class="field-error" id="err-fbEmail">Please enter a valid email address.</span>
+                  </div>
+                  <div class="field">
+                    <label for="fbCategory">Category</label>
+                    <select class="select" id="fbCategory">
+                      <option value="General Feedback">General Feedback</option>
+                      <option value="Appreciation">Appreciation</option>
+                      <option value="Portal Suggestion">Portal Suggestion</option>
+                      <option value="Complaint Escalation">Complaint Escalation</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label>Service Rating</label>
+                    <div class="rating-stars" id="fbStars" role="radiogroup" aria-label="Service rating"></div>
+                  </div>
+                  <div class="field full">
+                    <label for="fbMessage">Message <span class="req">*</span></label>
+                    <textarea class="textarea" id="fbMessage" placeholder="Write your feedback, suggestion, or inquiry..." required></textarea>
+                    <span class="field-error" id="err-fbMessage">Please write a short message (at least 10 characters).</span>
+                  </div>
+                </div>
+                <button class="btn btn-primary btn-lg mt-3" type="submit">Submit Feedback</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Recent Citizen Feedback</h3>
+              <span class="badge badge-type tabular" id="feedbackCountBadge">0</span>
+            </div>
+            <div class="card-body" id="feedbackListContainer" style="display:grid; gap:10px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <div>
+        <div class="flex items-center gap-2 mb-3">
+          <span class="brand-mark" style="width:34px;height:34px;" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L4 5.2V11.3C4 16.4 7.4 20.9 12 22C16.6 20.9 20 16.4 20 11.3V5.2L12 2Z" stroke="#93C5FD" stroke-width="1.7"/>
+              <path d="M9.2 17.5L10.7 8.5H13.3L14.8 17.5" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <strong style="color:#fff; font-size:16px;">Smart Road Care</strong>
+        </div>
+        <p class="text-sm" style="margin:0; max-width:360px; color:#cbd5e1;">
+          Digital Road Damage Reporting and Maintenance Management System connecting citizens with municipal road maintenance teams for safer, smoother streets.
+        </p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><button type="button" data-goto="report">Report Road Damage</button></li>
+          <li><button type="button" data-goto="track">Track Complaint</button></li>
+          <li><button type="button" data-goto="map">Interactive Damage Map</button></li>
+          <li><button type="button" data-goto="contact">Contact &amp; Feedback</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Authority Portals</h4>
+        <ul class="footer-links">
+          <li><button type="button" data-goto="admin">Admin Dashboard</button></li>
+          <li><button type="button" data-goto="maintenance">Maintenance Management</button></li>
+          <li><button type="button" id="footerAuthBtn">Citizen / Admin Login</button></li>
+          <li><button type="button" id="resetDemoBtn">Reset Demo Sample Data</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Smart Road Care – Public Works &amp; Smart Roads Division. Demonstration Platform.</span>
+      <span>Built with HTML, CSS, JavaScript &amp; SQLite / IndexedDB</span>
+    </div>
+  </footer>
+
+  <!-- ==================== MODALS ==================== -->
+  <!-- Auth Modal (Login & Registration) -->
+  <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="authModalTitle">Account Access</h3>
+        <button class="icon-btn" type="button" data-close-modal="authModal" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab active" data-auth-tab="login">Login</button>
+          <button type="button" class="auth-tab" data-auth-tab="register">Register</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm" novalidate>
+          <div style="display:grid; gap:12px;">
+            <div class="field">
+              <label for="loginIdentifier">Email ID or Mobile Number <span class="req">*</span></label>
+              <input class="input" id="loginIdentifier" type="text" placeholder="Enter email or 10-digit mobile" required />
+            </div>
+            <div class="field">
+              <label for="loginPassword">Password <span class="req">*</span></label>
+              <input class="input" id="loginPassword" type="password" placeholder="Enter your password" required />
+            </div>
+            <div class="field-error" id="loginError"></div>
+            <button class="btn btn-primary btn-block" type="submit">Sign In</button>
+          </div>
+          <div class="mt-4" style="border-top:1px solid var(--border); padding-top:12px;">
+            <div class="text-xs text-muted mb-2 font-semibold">Quick Demo Accounts:</div>
+            <div class="flex gap-2">
+              <button class="btn btn-secondary btn-sm" style="flex:1" type="button" id="demoCitizenBtn">Demo Citizen</button>
+              <button class="btn btn-secondary btn-sm" style="flex:1" type="button" id="demoAdminBtn">Demo Admin</button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Register Form -->
+        <form id="registerForm" style="display:none;" novalidate>
+          <div style="display:grid; gap:12px;">
+            <div class="field">
+              <label for="regName">Full Name <span class="req">*</span></label>
+              <input class="input" id="regName" type="text" placeholder="e.g. Aarav Sharma" required />
+            </div>
+            <div class="field">
+              <label for="regEmail">Email ID <span class="req">*</span></label>
+              <input class="input" id="regEmail" type="email" placeholder="you@example.com" required />
+            </div>
+            <div class="field">
+              <label for="regMobile">Mobile Number <span class="req">*</span></label>
+              <input class="input" id="regMobile" type="tel" maxlength="10" placeholder="10-digit mobile number" required />
+            </div>
+            <div class="field">
+              <label for="regPassword">Password <span class="req">*</span></label>
+              <input class="input" id="regPassword" type="password" placeholder="Minimum 6 characters" required />
+            </div>
+            <div class="field">
+              <label for="regRole">Account Type</label>
+              <select class="select" id="regRole">
+                <option value="citizen">Citizen Reporter</option>
+                <option value="admin">Municipal Administrator (Demo)</option>
+              </select>
+            </div>
+            <div class="field-error" id="registerError"></div>
+            <button class="btn btn-primary btn-block" type="submit">Create Account</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Submission Success Modal -->
+  <div class="modal-backdrop" id="successModal" role="dialog" aria-modal="true" aria-labelledby="successModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="successModalTitle">Complaint Submitted</h3>
+        <button class="icon-btn" type="button" data-close-modal="successModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body" style="text-align:center;">
+        <div class="kpi-icon green" style="width:58px;height:58px;margin:0 auto 12px;border-radius:50%;">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <p class="text-sm text-muted" style="margin:0;">Your road damage report has been logged successfully.</p>
+        <div style="margin:14px 0; padding:14px; background:var(--blue-50); border:1px solid var(--blue-100); border-radius:12px;">
+          <div class="text-xs font-semibold" style="color:var(--blue-700); text-transform:uppercase;">Your Complaint Tracking ID</div>
+          <div id="newComplaintId" style="font-size:22px; font-weight:800; font-family:monospace; color:var(--blue-900); margin-top:4px;">SRC-2026-1013</div>
+        </div>
+        <div class="flex gap-2 justify-between">
+          <button class="btn btn-secondary" style="flex:1" type="button" id="copyNewIdBtn">Copy ID</button>
+          <button class="btn btn-primary" style="flex:1" type="button" id="trackNewIdBtn">Track Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox Photo Modal -->
+  <div class="modal-backdrop" id="photoModal" role="dialog" aria-modal="true" aria-labelledby="photoModalTitle">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3 id="photoModalTitle">Road Damage Inspection Photo</h3>
+        <button class="icon-btn" type="button" data-close-modal="photoModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <img id="photoModalImg" src="" alt="Full size road damage inspection photo" style="width:100%; max-height:65vh; object-fit:contain; border-radius:10px; background:#0f172a;" />
+        <p id="photoModalCaption" class="text-sm text-muted mt-3" style="margin-bottom:0;"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div class="modal-backdrop" id="deleteModal" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="deleteModalTitle">Delete Invalid Complaint?</h3>
+        <button class="icon-btn" type="button" data-close-modal="deleteModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="deleteModalText" style="margin-top:0; color:var(--text-secondary);">Are you sure you want to permanently remove this complaint record?</p>
+        <div class="flex gap-2 mt-4">
+          <button class="btn btn-secondary" style="flex:1" type="button" data-close-modal="deleteModal">Cancel</button>
+          <button class="btn btn-danger" style="flex:1; background:var(--red-600); color:#fff; border-color:var(--red-600);" type="button" id="confirmDeleteBtn">Delete Complaint</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chart Tooltip & Toast Notifications -->
+  <div class="chart-tooltip" id="chartTooltip"></div>
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

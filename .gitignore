@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+smart_road_care.db
+uploads/*
+!uploads/.gitkeep
+Smart_Road_Care_Source_Code.pdf
+.DS_Store
